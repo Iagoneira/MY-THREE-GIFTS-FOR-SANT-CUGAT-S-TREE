@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My three presents under Sant Cugat’s tree</title>
+<style>
+:root{--pine:#10291f;--pine2:#1d4434;--cream:#f5ecd9;--ink:#2b241c;--gold:#d9b366;--berry:#8f2f3c;--frost:#a9c4cc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 30%,#24503d 0,var(--pine) 55%,#081810 100%);color:var(--cream);font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;text-align:center;overflow-x:hidden;padding:16px 12px 40px}
+h1{font-weight:400;font-style:italic;font-size:clamp(1.35rem,3.6vw,2.1rem);text-wrap:balance}
+.hint{margin-top:6px;color:#cfc3a6;font-size:.95rem}
+.scene{max-width:760px;margin:0 auto}
+.tree{display:block;width:min(100%,430px,max(220px,(100vh - 330px) * .95));margin:8px auto -48px}
+.light{animation:glow 3.2s ease-in-out infinite}
+.light:nth-of-type(3n){animation-delay:1.1s}.light:nth-of-type(3n+1){animation-delay:2.2s}
+@keyframes glow{50%{opacity:.35}}
+.gifts{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(4px,2vw,24px);align-items:end}
+.gift{background:none;border:0;color:inherit;font:inherit;cursor:pointer;border-radius:16px;padding:4px 0 10px;transition:transform .3s}
+.gift:hover{transform:translateY(-6px)}
+.gift:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.gift svg{display:block;width:100%;max-width:min(200px,max(90px,22vh));margin:auto;overflow:visible}
+.lid,.left,.right,.bow,.prize,.spark{transition:transform .8s cubic-bezier(.5,-.3,.3,1.2),opacity .6s}
+.gift:not(.open):hover .bow{transform:translateY(-4px)}
+.prize{opacity:0;transform:translateY(30px) scale(.5);transform-origin:100px 190px}
+.spark{opacity:0;transform-origin:100px 130px;transform:scale(.3)}
+.open .lid{transform:translate(18px,-130px) rotate(24deg);opacity:0}
+.open .left{transform:translate(-70px,50px) rotate(-55deg);opacity:0}
+.open .right{transform:translate(70px,50px) rotate(55deg);opacity:0}
+.open .prize{opacity:1;transform:none;transition-delay:.35s}
+.open .spark{animation:burst 1.2s .25s ease-out}
+@keyframes burst{30%{opacity:1}100%{opacity:0;transform:scale(1.35)}}
+.status{display:inline-block;font-size:.85rem;padding:3px 10px;border-radius:20px;border:1px solid transparent;color:#cfc3a6}
+.open .status{border-color:var(--gold);color:var(--gold)}
+.read .status{background:var(--gold);color:var(--pine)}
+.stage{margin:auto;border:0;padding:0;background:none;width:min(94vw,560px);max-height:94vh;overflow:auto;perspective:900px}
+.stage::backdrop{background:#07160fcc}
+.back{display:block;margin:18px auto 0;font:inherit;background:var(--pine);color:var(--cream);border:0;border-radius:30px;padding:10px 24px;cursor:pointer}
+.back:focus-visible{outline:3px solid var(--berry);outline-offset:3px}
+.card{background:var(--cream);color:var(--ink);max-width:560px;margin:auto;padding:30px 30px 24px;border-radius:4px;box-shadow:0 18px 40px #0008;outline:1px solid var(--gold);outline-offset:-9px;text-align:left;transform-origin:top;animation:unfold .7s ease-out}
+@keyframes unfold{from{opacity:0;transform:rotateX(-55deg)}}
+.card h2{color:var(--berry);font-weight:400;font-size:1.5rem;margin-bottom:10px}
+.card p{line-height:1.7}
+.extra{display:none}.read .extra,.big .extra{display:inline}.read .plain,.big .plain{display:none}
+.big{display:block;width:min(100%,320px,34vh);margin:0 auto 14px;animation:grow .9s cubic-bezier(.3,1.5,.5,1)}
+.big .prize{opacity:1;transform:none;transition:none}
+@keyframes grow{from{transform:scale(.35);opacity:0}}
+.flake{z-index:6;position:fixed;top:-10px;border-radius:50%;background:#fff;opacity:.45;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,105vh)}}
+.intro{position:fixed;inset:0;z-index:5;overflow:auto;display:flex;background:radial-gradient(circle at 50% 60%,#1d3b52,#07131f 75%);transition:opacity 1s,visibility 1s,transform 1.2s}
+.intro.gone{opacity:0;visibility:hidden;transform:scale(1.6)}
+.porch{margin:auto;padding:20px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.porch p{font-style:italic;font-size:clamp(1.3rem,4vw,1.8rem);animation:rise 1.4s .6s both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.house{position:relative;width:min(62vw,230px,34vh);aspect-ratio:3/5;border-radius:999px 999px 0 0;background:radial-gradient(circle at 50% 65%,#fff3c4,#e8a94f);box-shadow:0 0 0 10px #d9c9a3,0 0 70px #e8a94f66;perspective:800px;margin-top:40px}
+.door{position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(90deg,#8f2f3c 0 24%,#6e202c 24% 25%);transform-origin:left;transition:transform 1.3s cubic-bezier(.6,0,.3,1)}
+.door svg{position:absolute;width:78%;left:11%;top:14%;animation:sway 3s ease-in-out infinite;transform-origin:50% 0}
+@keyframes sway{50%{transform:rotate(3deg)}}
+.door i{position:absolute;right:10%;top:62%;width:14px;height:14px;border-radius:50%;background:var(--gold)}
+.opening .door{transform:rotateY(-105deg)}
+.string{display:flex;gap:clamp(14px,4vw,30px);position:absolute;top:14px;left:0;right:0;justify-content:center}
+.string b{width:9px;height:14px;border-radius:50%;background:#ffe9ad;box-shadow:0 0 14px 4px #ffd36b88;animation:glow 1.6s ease-in-out infinite}
+.string b:nth-child(odd){animation-delay:.8s;background:#f3a6a6}
+.enter{font:inherit;font-size:1.05rem;background:var(--gold);color:var(--pine);border:0;border-radius:30px;padding:11px 26px;cursor:pointer;animation:rise 1.4s 1.4s both}
+.enter:focus-visible,.reset:focus-visible{outline:3px solid var(--cream);outline-offset:4px}
+.reset{display:block;margin:24px auto 0;background:none;border:1px solid var(--gold);color:var(--gold);font:inherit;padding:9px 22px;border-radius:30px;cursor:pointer}
+.reset:hover{background:var(--gold);color:var(--pine)}
+@media(max-width:480px){.status{font-size:.72rem;padding:2px 6px}.card{padding:26px 22px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="intro" id="intro">
+<div class="string" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+<div class="porch">
+<p>Someone left the lights on for you.</p>
+<div class="house" aria-hidden="true"><div class="door">
+<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="30" fill="none" stroke="#2f6b4d" stroke-width="16"/><circle cx="50" cy="54" r="30" fill="none" stroke="#4c8062" stroke-width="12" stroke-dasharray="4 7"/><g fill="#f2cf7c"><circle cx="26" cy="40" r="4"/><circle cx="76" cy="46" r="4"/><circle cx="62" cy="82" r="4"/></g><path d="M50 24L30 14v20zM50 24l20-10v20z" fill="#d9b366"/></svg><i></i>
+</div></div>
+<button class="enter" id="enter">Open the door</button>
+</div>
+</div>
+
+<main class="scene" id="scene" inert>
+<h1>My three presents under Sant Cugat’s tree</h1>
+<p class="hint">Click on each gift to unwrap it!</p>
+
+<svg class="tree" viewBox="0 0 400 420" role="img" aria-label="A decorated Christmas tree with a glowing star">
+<defs>
+<linearGradient id="fir" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c8062"/><stop offset="1" stop-color="#163c2c"/></linearGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#ffe6a3" stop-opacity=".8"/><stop offset="1" stop-color="#ffe6a3" stop-opacity="0"/></radialGradient>
+</defs>
+<rect x="180" y="355" width="40" height="55" rx="4" fill="#5b3b28"/>
+<g fill="url(#fir)" stroke="#6b9a7c" stroke-width="1.5">
+<path d="M200 175Q250 290 362 368Q320 372 300 362Q275 388 245 370Q222 392 200 374Q178 392 155 370Q125 388 100 362Q80 372 38 368Q150 290 200 175Z"/>
+<path d="M200 110Q240 205 325 275Q290 280 270 270Q245 296 222 280Q200 298 178 280Q155 296 130 270Q110 280 75 275Q160 205 200 110Z"/>
+<path d="M200 45Q230 125 290 180Q262 187 245 176Q224 200 200 184Q176 200 155 176Q138 187 110 180Q170 125 200 45Z"/>
+</g>
+<g fill="none" stroke="#d9b366" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 7">
+<path d="M152 160Q205 190 252 147M122 250Q205 285 270 225M84 340Q210 385 312 312"/>
+</g>
+<g stroke="#f5ecd9" stroke-opacity=".5">
+<g fill="#a63d49"><circle cx="177" cy="135" r="10"/><circle cx="244" cy="252" r="11"/><circle cx="130" cy="337" r="12"/><circle cx="286" cy="346" r="10"/></g>
+<g fill="#a9c4cc"><circle cx="224" cy="160" r="8"/><circle cx="150" cy="247" r="9"/><circle cx="236" cy="338" r="11"/></g>
+<g fill="#d9b366"><circle cx="196" cy="220" r="9"/><circle cx="183" cy="320" r="10"/></g>
+</g>
+<g fill="#ffe9ad">
+<circle class="light" cx="203" cy="102" r="3.5"/><circle class="light" cx="162" cy="172" r="3.5"/><circle class="light" cx="262" cy="172" r="3.5"/><circle class="light" cx="218" cy="210" r="3.5"/><circle class="light" cx="112" cy="266" r="3.5"/><circle class="light" cx="190" cy="270" r="3.5"/><circle class="light" cx="290" cy="266" r="3.5"/><circle class="light" cx="90" cy="357" r="3.5"/><circle class="light" cx="210" cy="362" r="3.5"/><circle class="light" cx="322" cy="357" r="3.5"/>
+</g>
+<circle class="light" cx="200" cy="42" r="40" fill="url(#halo)"/>
+<path d="M200 17l7 17 18 1.500-14 12 4.500 18-15.500-10-15.500 10 4.500-18-14-12 18-1.500z" fill="#f2cf7c"/>
+</svg>
+
+<div class="gifts">
+<button class="gift" data-i="0"><svg viewBox="0 0 200 220" aria-hidden="true">
+<g class="prize">
+<circle cx="100" cy="105" r="66" fill="#cfe4ea" fill-opacity=".3" stroke="#e8f4f6" stroke-width="3"/>
+<path d="M45 140Q100 115 155 140Q130 172 100 171Q70 172 45 140Z" fill="#fff"/>
+<g class="plain"><path d="M62 140V112l15-14 15 14v28z" fill="#c98b5a"/><path d="M58 114l19-20 19 20z" fill="#8f2f3c"/><rect x="72" y="122" width="10" height="18" fill="#4a2f22"/>
+<path d="M125 70l18 28h-9l16 25h-12l12 20h-50l12-20h-12l16-25h-9z" fill="#2f6b4d"/></g>
+<g class="extra">
+<path d="M59 141V100l26-22 26 22v41z" fill="#d8b98a"/><circle cx="85" cy="104" r="11" fill="#5d7f94" stroke="#8a6a45" stroke-width="3"/><path d="M85 93v22M74 104h22M77 96l16 16M93 96l-16 16" stroke="#8a6a45"/><path d="M77 141v-12a8 8 0 0 1 16 0v12z" fill="#5a3b26"/>
+<path d="M112 141V70h24v71z" fill="#c9a672"/><path d="M109 70l15-20 15 20z" fill="#9b5a3c"/><path d="M117 92v-10a3 3 0 0 1 6 0v10zM126 92v-10a3 3 0 0 1 6 0v10z" fill="#5a3b26"/>
+<path d="M136 141v-26h22v26z" fill="#d8b98a"/><path d="M139 141v-12a3 4 0 0 1 6 0v12zM149 141v-12a3 4 0 0 1 6 0v12z" fill="#5a3b26"/>
+</g>
+<g fill="#fff"><circle cx="68" cy="75" r="3"/><circle cx="92" cy="58" r="2"/><circle cx="104" cy="92" r="3"/><circle cx="150" cy="105" r="2"/><circle cx="55" cy="102" r="2"/></g>
+<path d="M62 75Q75 50 100 47" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+<path d="M55 165h90l12 34H43z" fill="#6b3f2a"/><rect x="73" y="173" width="54" height="18" rx="3" fill="#d9b366"/>
+<text class="plain" x="100" y="187" text-anchor="middle" font-size="14" fill="#2b241c">No. 51</text><text class="extra" x="100" y="186" text-anchor="middle" font-size="11" fill="#2b241c">Sant Cugat</text>
+</g>
+<g class="left"><path d="M42 105h58v100H42z" fill="#8f2f3c"/><path d="M55 125v10m-5-5h10M80 165v10m-5-5h10M55 180v10m-5-5h10" stroke="#f5ecd9" stroke-width="2"/></g>
+<g class="right"><path d="M100 105h58v100h-58z" fill="#8f2f3c"/><path d="M135 125v10m-5-5h10M118 160v10m-5-5h10M142 180v10m-5-5h10" stroke="#f5ecd9" stroke-width="2"/></g>
+<g class="lid"><rect x="34" y="85" width="132" height="28" rx="3" fill="#a63d49"/><g class="bow" fill="#d9b366"><path d="M100 85C60 45 45 90 100 85C155 90 140 45 100 85Z"/><rect x="91" y="84" width="18" height="29"/></g></g>
+<rect class="left" x="91" y="113" width="9" height="92" fill="#d9b366"/><rect class="right" x="100" y="113" width="9" height="92" fill="#d9b366"/>
+<path class="spark" d="M30 70v18m-9-9h18M170 60v18m-9-9h18M100 15v16m-8-8h16" stroke="#ffe9ad" stroke-width="3"/>
+</svg><span class="status"></span></button>
+
+<button class="gift" data-i="1"><svg viewBox="0 0 200 220" aria-hidden="true">
+<g class="prize">
+<ellipse cx="100" cy="202" rx="75" ry="9" fill="#000" opacity=".25"/>
+<path d="M140 185q35-20 45 0q-18 0-18 8q2 14-25 9z" fill="#e6e8e6"/>
+<path d="M45 190C30 150 55 130 55 105C55 50 145 50 145 105C145 135 175 185 140 198Q95 210 45 190Z" fill="#fbfaf6"/>
+<path d="M58 160q-35 15-28 33q22 5 42-14zM135 165q20 20 8 34q-22-3-28-25z" fill="#e6e8e6"/>
+<g fill="#27201d"><circle cx="80" cy="103" r="7"/><circle cx="120" cy="103" r="7"/><ellipse cx="100" cy="120" rx="7" ry="5"/></g>
+<g fill="#fff"><circle cx="82" cy="100" r="2.500"/><circle cx="122" cy="100" r="2.500"/></g>
+<path d="M100 124q-6 10-14 4m14-4q6 10 14 4M76 122l-28-4m28 10l-26 6m74-12l28-4m-28 10l26 6" fill="none" stroke="#8b807a" stroke-width="1.500" stroke-linecap="round"/>
+<g class="extra"><path d="M62 136Q100 166 138 136" fill="none" stroke="#8f2f3c" stroke-width="5" stroke-linecap="round"/><rect x="74" y="153" width="52" height="24" rx="12" fill="#d9b366" stroke="#8a6a45" stroke-width="2"/><text x="100" y="170" text-anchor="middle" font-size="15" fill="#2b241c">Sancu</text></g>
+<g fill="#e9a7a5" opacity=".55"><circle cx="69" cy="119" r="7"/><circle cx="131" cy="119" r="7"/></g>
+</g>
+<g class="left"><path d="M42 105h58v100H42z" fill="#a9c4cc"/><path d="M48 205l52-55m-52 5l48-50" stroke="#f5ecd9" stroke-width="7"/></g>
+<g class="right"><path d="M100 105h58v100h-58z" fill="#a9c4cc"/><path d="M104 205l52-55m-52 5l48-50" stroke="#f5ecd9" stroke-width="7"/></g>
+<g class="lid"><rect x="34" y="85" width="132" height="28" rx="3" fill="#bfd5db"/><g class="bow" fill="#2f5f7a"><path d="M100 85C60 45 45 90 100 85C155 90 140 45 100 85Z"/><rect x="91" y="84" width="18" height="29"/></g></g>
+<rect class="left" x="91" y="113" width="9" height="92" fill="#2f5f7a"/><rect class="right" x="100" y="113" width="9" height="92" fill="#2f5f7a"/>
+<path class="spark" d="M30 70v18m-9-9h18M170 60v18m-9-9h18M100 15v16m-8-8h16" stroke="#ffe9ad" stroke-width="3"/>
+</svg><span class="status"></span></button>
+
+<button class="gift" data-i="2"><svg viewBox="0 0 200 220" aria-hidden="true">
+<g class="prize">
+<ellipse cx="100" cy="202" rx="75" ry="9" fill="#000" opacity=".25"/>
+<path d="M40 125L52 70h96l12 55z" fill="#4f7f86" stroke="#d9b366" stroke-width="3"/>
+<g stroke="#f5ecd9" stroke-width="2">
+<g transform="rotate(-18 70 112)"><circle cx="70" cy="92" r="9" fill="none" stroke-width="5"/><ellipse cx="70" cy="112" rx="21" ry="13" fill="#e9a7a5"/></g>
+<g transform="rotate(14 132 112)"><circle cx="132" cy="90" r="9" fill="none" stroke-width="5"/><ellipse cx="132" cy="111" rx="21" ry="13" fill="#a9c4cc"/></g>
+<g><circle cx="101" cy="84" r="9" fill="none" stroke-width="5"/><ellipse cx="101" cy="106" rx="23" ry="14" fill="#d9b366"/></g>
+</g>
+<rect x="36" y="120" width="128" height="78" rx="8" fill="#38666e" stroke="#d9b366" stroke-width="3"/>
+<path d="M50 135h100v48H50z" fill="none" stroke="#d9b366" stroke-dasharray="2 5"/>
+<path d="M89 138v-10a11 11 0 0 1 22 0v3" fill="none" stroke="#e8e2d2" stroke-width="5"/>
+<rect x="83" y="138" width="34" height="28" rx="5" fill="#d9b366"/><path d="M100 147a4 4 0 0 1 2 7l1 6h-6l1-6a4 4 0 0 1 2-7z" fill="#2b241c"/>
+</g>
+<g class="left"><path d="M42 105h58v100H42z" fill="#e8dcc0"/><g fill="#2f6b4d"><circle cx="60" cy="130" r="6"/><circle cx="80" cy="160" r="6"/><circle cx="60" cy="188" r="6"/></g></g>
+<g class="right"><path d="M100 105h58v100h-58z" fill="#e8dcc0"/><g fill="#2f6b4d"><circle cx="138" cy="130" r="6"/><circle cx="118" cy="160" r="6"/><circle cx="138" cy="188" r="6"/></g></g>
+<g class="lid"><rect x="34" y="85" width="132" height="28" rx="3" fill="#f5ecd9"/><g class="bow" fill="#2f6b4d"><path d="M100 85C60 45 45 90 100 85C155 90 140 45 100 85Z"/><rect x="91" y="84" width="18" height="29"/></g></g>
+<rect class="left" x="91" y="113" width="9" height="92" fill="#2f6b4d"/><rect class="right" x="100" y="113" width="9" height="92" fill="#2f6b4d"/>
+<path class="spark" d="M30 70v18m-9-9h18M170 60v18m-9-9h18M100 15v16m-8-8h16" stroke="#ffe9ad" stroke-width="3"/>
+</svg><span class="status"></span></button>
+</div>
+
+<dialog class="stage" id="stage" aria-label="Story"></dialog>
+<button class="reset" id="reset">Start again</button>
+</main>
+
+<script>
+const gifts = [
+ {title:"A 51st snow globe", story:"Apparently, 50 snow globes are not enough. I have been collecting them for years, despite them being that rather absurd souvenir that seems to be in every gift shop but that nobody actually buys (except me). Each one represents a place that either I or someone who knows about my collection has visited. I would be delighted to make Sant Cugat my 51st acquisition!"},
+ {title:"A seal plushie", story:"My childhood companion, which I once took everywhere and got lost during a trip to Asturias. My godfather eventually managed to find an identical one, but, somehow, it was never quite the same. I guess some things can be replaced, but never replicated."},
+ {title:"A Mickey Mouse pacifier box", story:"Giving up my pacifiers was apparently such a challenge that my parents had to lock them all away in a Mickey Mouse box. I recently found it again, and discovered that the lock had never actually been closed. All my pacifiers were still inside, patiently waiting for me. Thankfully, I have moved on."}
+];
+const buttons = document.querySelectorAll(".gift");
+const stage = document.getElementById("stage");
+
+function label(b){
+  const i = +b.dataset.i, open = b.classList.contains("open"), read = b.classList.contains("read");
+  b.querySelector(".status").textContent = read ? "✓ Story read" : open ? "Read the story" : "Unwrap me";
+  b.setAttribute("aria-label", !open ? `Present ${i+1}, wrapped. Unwrap it` : `${gifts[i].title}. ${read ? "Read the story again" : "Reveal the story"}`);
+}
+
+buttons.forEach(b => {
+  label(b);
+  b.addEventListener("click", e => {
+    if (e.detail > 1) return; // a double-click only unwraps
+    if (!b.classList.contains("open")) {
+      b.classList.add("open");
+    } else {
+      b.classList.add("read");
+      const g = gifts[b.dataset.i];
+      const card = document.createElement("article");
+      card.className = "card";
+      const h = document.createElement("h2"), p = document.createElement("p");
+      h.textContent = g.title; p.textContent = g.story;
+      const big = document.createElementNS("http://www.w3.org/2000/svg","svg");
+      big.setAttribute("viewBox","20 25 165 190");
+      big.setAttribute("class","big");
+      big.setAttribute("aria-hidden","true");
+      big.append(b.querySelector(".prize").cloneNode(true));
+      const back = document.createElement("button");
+      back.className = "back";
+      back.textContent = "← Back to the tree";
+      back.addEventListener("click", () => stage.close());
+      card.append(big, h, p, back);
+      stage.replaceChildren(card);
+      stage.showModal();
+      stage.scrollTop = 0;
+      back.focus({preventScroll:true});
+    }
+    label(b);
+  });
+});
+
+stage.addEventListener("click", e => { if (e.target === stage && e.detail < 2) stage.close(); });
+
+const intro = document.getElementById("intro"), scene = document.getElementById("scene"), enterBtn = document.getElementById("enter");
+let timers = [];
+enterBtn.addEventListener("click", () => {
+  if (intro.classList.contains("opening")) return;
+  intro.classList.add("opening");
+  timers = [setTimeout(() => {
+    window.scrollTo(0,0);
+    intro.classList.add("gone");
+    scene.inert = false;
+    buttons[0].focus({preventScroll:true});
+  }, 1400)];
+});
+document.getElementById("reset").addEventListener("click", () => {
+  timers.forEach(clearTimeout);
+  buttons.forEach(b => { b.classList.remove("open","read"); label(b); });
+  stage.replaceChildren();
+  scene.inert = true;
+  intro.classList.remove("gone","opening");
+  window.scrollTo(0,0);
+  intro.scrollTop = 0;
+  setTimeout(() => enterBtn.focus(), 1050);
+});
+
+for (let i = 0; i < 40; i++) {
+  const f = document.createElement("i"), s = 2 + Math.random()*4;
+  f.className = "flake";
+  f.setAttribute("aria-hidden","true");
+  f.style.cssText = `left:${Math.random()*98}%;width:${s}px;height:${s}px;animation-duration:${9+Math.random()*12}s;animation-delay:-${Math.random()*20}s`;
+  document.body.append(f);
+}
+</script>
+</body>
+</html>
